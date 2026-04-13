@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max CEO Academy | Executive Leadership Training</title>
+<meta name="description" content="Max CEO Academy empowers entrepreneurs, executives, and business leaders with the skills, knowledge, and insights to drive success. Expert-led training, community, and coaching.">
+<meta property="og:title" content="Max CEO Academy | Executive Leadership Training">
+<meta property="og:description" content="Unlock your full potential as a business leader. Expert-led training, personalized coaching, and an exclusive CEO community.">
+<meta property="og:url" content="https://maxceoacademy.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:        #C8102E;
+    --red-light:  #E8394F;
+    --red-dark:   #8B0A1E;
+    --navy:       #0A1F44;
+    --navy-2:     #0D2655;
+    --navy-3:     #112D60;
+    --navy-4:     #1A3A72;
+    --white:      #FFFFFF;
+    --off-white:  #F4F7FB;
+    --light-blue: #D8E4F0;
+    --mid-blue:   #B0C4D8;
+    --slate:      #4A6080;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body:    'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--navy); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(10,31,68,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--red);
+    transition: padding 0.3s ease;
+  }
+  nav.scrolled { padding: 0.8rem 5%; }
+  .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .nav-logo-icon { width: 40px; height: 40px; background: var(--red); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--white); flex-shrink: 0; }
+  .nav-logo-text { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--white); line-height: 1.2; }
+  .nav-logo-text span { display: block; font-size: 0.65rem; font-family: var(--font-body); font-weight: 400; color: var(--mid-blue); letter-spacing: 0.18em; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+  .nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid-blue); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--red) !important; border: 1px solid var(--red) !important; color: var(--white) !important; padding: 0.55rem 1.4rem; border-radius: 2px; transition: background 0.25s !important; }
+  .nav-cta:hover { background: var(--red-light) !important; border-color: var(--red-light) !important; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 5% 5rem; position: relative; overflow: hidden; background: var(--navy); }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(200,16,46,0.14) 0%, transparent 55%), radial-gradient(ellipse 50% 80% at 0% 100%, rgba(200,16,46,0.06) 0%, transparent 50%), var(--navy); }
+  .hero-grid-lines { position: absolute; inset: 0; z-index: 0; opacity: 0.04; background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px); background-size: 80px 80px; }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red-light); margin-bottom: 1.75rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--red); }
+  h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 600; line-height: 1.1; color: var(--white); margin-bottom: 1.5rem; }
+  h1 em { font-style: italic; color: var(--red-light); }
+  .hero-sub { font-size: 1.05rem; line-height: 1.8; color: var(--mid-blue); max-width: 530px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary { display: inline-block; padding: 0.85rem 2.25rem; background: var(--red); color: var(--white); font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: background 0.25s, transform 0.2s; }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-1px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 400; color: var(--mid-blue); text-decoration: none; transition: color 0.2s; }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost::after { content: '→'; font-size: 1rem; }
+  .hero-stats { position: absolute; right: 5%; bottom: 15%; z-index: 1; display: flex; flex-direction: column; gap: 1.25rem; }
+  .stat-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-left: 3px solid var(--red); padding: 1.25rem 1.5rem; border-radius: 4px; min-width: 165px; animation: fadeUp 0.8s ease both; }
+  .stat-box:nth-child(2) { animation-delay: 0.15s; }
+  .stat-box:nth-child(3) { animation-delay: 0.3s; }
+  .stat-num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: var(--white); line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid-blue); }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); margin-bottom: 1rem; }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--red); }
+  h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.15; color: var(--navy); margin-bottom: 1rem; }
+  h2 em { font-style: italic; color: var(--red); }
+  .section-lead { font-size: 1rem; line-height: 1.8; color: var(--slate); max-width: 580px; margin-bottom: 3.5rem; }
+
+  /* PILLARS */
+  #pillars { background: var(--navy); }
+  #pillars h2 { color: var(--white); }
+  #pillars .section-lead { color: var(--mid-blue); }
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3.5rem; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+  .pillar { background: var(--navy-2); padding: 2.5rem 2rem; transition: background 0.25s; position: relative; overflow: hidden; }
+  .pillar::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+  .pillar:hover { background: var(--navy-3); }
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar-num { font-family: var(--font-display); font-size: 3rem; font-weight: 600; color: rgba(255,255,255,0.07); line-height: 1; margin-bottom: 1.25rem; }
+  h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--white); margin-bottom: 1rem; line-height: 1.3; }
+  .pillar-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .pillar-list li { font-size: 0.88rem; color: var(--mid-blue); line-height: 1.6; padding-left: 1.1rem; position: relative; }
+  .pillar-list li::before { content: '—'; position: absolute; left: 0; color: var(--red); font-size: 0.75rem; }
+
+  /* PROGRAMS */
+  #programs { background: var(--off-white); }
+  .programs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1rem; }
+  .program-card { background: var(--white); border: 1px solid var(--light-blue); border-radius: 4px; padding: 2.25rem 2rem; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+  .program-card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(10,31,68,0.09); }
+  .program-icon { width: 44px; height: 44px; background: rgba(200,16,46,0.08); border: 1px solid rgba(200,16,46,0.2); border-radius: 3px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+  .program-icon svg { width: 22px; height: 22px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+  .program-card h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: 0.6rem; }
+  .program-card p { font-size: 0.9rem; color: var(--slate); line-height: 1.7; }
+  .tag { display: inline-block; margin-top: 1.25rem; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-dark); border: 1px solid rgba(200,16,46,0.25); padding: 0.3rem 0.8rem; border-radius: 2px; }
+
+  /* COMMUNITY */
+  #community { background: var(--white); }
+  .community-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .community-visual { position: relative; height: 420px; }
+  .comm-card { position: absolute; background: var(--white); border: 1px solid var(--light-blue); border-radius: 6px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 20px rgba(10,31,68,0.07); }
+  .comm-card.c1 { top: 0; left: 0; right: 40px; }
+  .comm-card.c2 { top: 120px; left: 40px; right: 0; border-color: var(--red); box-shadow: 0 4px 24px rgba(200,16,46,0.10); }
+  .comm-card.c3 { top: 260px; left: 0; right: 60px; }
+  .comm-avatar { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .avatar-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; flex-shrink: 0; }
+  .av-red { background: var(--red); color: var(--white); }
+  .av-navy { background: var(--navy); color: var(--white); }
+  .av-slate { background: var(--slate); color: var(--white); }
+  .comm-name { font-size: 0.85rem; font-weight: 500; color: var(--navy); }
+  .comm-role { font-size: 0.7rem; color: var(--slate); }
+  .comm-text { font-size: 0.85rem; color: var(--slate); line-height: 1.65; font-style: italic; }
+  .comm-text::before { content: '"'; color: var(--red); font-family: var(--font-display); font-size: 1.4rem; }
+  .community-content p { font-size: 0.95rem; color: var(--slate); line-height: 1.8; margin-bottom: 1rem; }
+  .feature-list { list-style: none; margin: 1.5rem 0 2rem; display: flex; flex-direction: column; gap: 0.85rem; }
+  .feature-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9rem; color: var(--slate); }
+  .feature-list li::before { content: '✦'; color: var(--red); font-size: 0.55rem; margin-top: 0.4rem; flex-shrink: 0; }
+
+  /* RESOURCES */
+  #resources { background: var(--navy); }
+  #resources h2 { color: var(--white); }
+  #resources .section-lead { color: var(--mid-blue); }
+  .resources-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; margin-top: 1rem; }
+  .resource-item { background: var(--navy-2); padding: 2rem 1.5rem; transition: background 0.2s; }
+  .resource-item:hover { background: var(--navy-3); }
+  .resource-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .resource-item h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; line-height: 1.3; }
+  .resource-item p { font-size: 0.82rem; color: var(--mid-blue); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { background: var(--off-white); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .contact-info p { font-size: 0.95rem; color: var(--slate); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .contact-detail-icon { width: 32px; height: 32px; border: 1px solid rgba(200,16,46,0.3); border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(200,16,46,0.05); }
+  .contact-detail-icon svg { width: 14px; height: 14px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+  .contact-detail p { font-size: 0.88rem; color: var(--slate); line-height: 1.5; }
+  .contact-detail strong { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.2rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); }
+  .form-group input, .form-group textarea { background: var(--white); border: 1px solid var(--light-blue); border-radius: 2px; padding: 0.75rem 1rem; font-family: var(--font-body); font-size: 0.9rem; font-weight: 300; color: var(--navy); outline: none; transition: border-color 0.2s; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--mid-blue); }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--red); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-consent { font-size: 0.75rem; color: var(--slate); line-height: 1.6; display: flex; gap: 0.6rem; align-items: flex-start; }
+  .form-consent input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--red); }
+  .form-submit { background: var(--red); color: var(--white); border: none; padding: 0.95rem 2.5rem; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.25s, transform 0.2s; align-self: flex-start; }
+  .form-submit:hover { background: var(--red-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 3px solid var(--red); padding: 3rem 5%; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-copy { font-size: 0.8rem; color: var(--mid-blue); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--mid-blue); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* DIVIDER */
+  .red-divider { width: 48px; height: 3px; background: var(--red); margin: 1.5rem 0; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .pillars-grid, .programs-grid, .contact-layout { grid-template-columns: 1fr; }
+    .community-layout { grid-template-columns: 1fr; }
+    .community-visual { display: none; }
+    .resources-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats, .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  .mobile-nav { display: none; flex-direction: column; gap: 0; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--navy); z-index: 200; padding: 6rem 5% 3rem; }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { font-size: 1.5rem; font-family: var(--font-display); font-weight: 500; color: var(--white); text-decoration: none; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.2s; }
+  .mobile-nav a:hover { color: var(--red-light); }
+  .mobile-close { position: absolute; top: 1.5rem; right: 5%; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">M</div>
+    <div class="nav-logo-text">Max CEO Academy<span>Executive Leadership</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#pillars">Pillars</a>
+    <a href="#programs">Programs</a>
+    <a href="#community">Community</a>
+    <a href="#resources">Resources</a>
+    <a href="#contact" class="nav-cta">Apply Now</a>
+  </div>
+  <div class="hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="#pillars" onclick="closeMobileNav()">Pillars</a>
+  <a href="#programs" onclick="closeMobileNav()">Programs</a>
+  <a href="#community" onclick="closeMobileNav()">Community</a>
+  <a href="#resources" onclick="closeMobileNav()">Resources</a>
+  <a href="#contact" onclick="closeMobileNav()">Apply Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Executive Leadership Academy</div>
+    <h1>Unlock Your Full Potential as a <em>Business Leader</em></h1>
+    <p class="hero-sub">In today's competitive landscape, it's no longer enough to manage — you need to lead. Max CEO Academy equips entrepreneurs and executives with the skills to drive extraordinary results.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Apply for Membership</a>
+      <a href="#programs" class="btn-ghost">Explore Programs</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><div class="stat-num">500+</div><div class="stat-label">CEOs Trained</div></div>
+    <div class="stat-box"><div class="stat-num">$60M+</div><div class="stat-label">Capital Facilitated</div></div>
+    <div class="stat-box"><div class="stat-num">18+</div><div class="stat-label">Years Experience</div></div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="section-inner">
+    <div class="section-label">Leadership Framework</div>
+    <h2>Three Pillars of <em>Executive Excellence</em></h2>
+    <p class="section-lead">Our curriculum is built on the foundational competencies that separate exceptional CEOs from ordinary managers.</p>
+    <div class="pillars-grid fade-in">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Clear Vision &amp; Strategic Thinking</h3>
+        <ul class="pillar-list">
+          <li>Develop a compelling vision for the company's future</li>
+          <li>Set clear, measurable goals and objectives</li>
+          <li>Foster a culture of innovation and experimentation</li>
+          <li>Stay ahead of industry trends and disruptions</li>
+          <li>Make informed, data-driven decisions</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Effective Leadership &amp; Communication</h3>
+        <ul class="pillar-list">
+          <li>Foster a positive, inclusive company culture</li>
+          <li>Communicate clearly, transparently, and regularly</li>
+          <li>Empower employees to take ownership</li>
+          <li>Build strong relationships with stakeholders</li>
+          <li>Lead with integrity and accountability</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Adaptability &amp; Resilience</h3>
+        <ul class="pillar-list">
+          <li>Stay agile and responsive to shifting market conditions</li>
+          <li>Build a culture of learning from failure</li>
+          <li>Prioritize team well-being and mental health</li>
+          <li>Maintain direction, even in turbulent times</li>
+          <li>Navigate uncertainty with executive composure</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2>Expert-Led <em>Training &amp; Programs</em></h2>
+    <p class="section-lead">Our programs deliver the latest insights, strategies, and best practices from renowned business leaders and practitioners.</p>
+    <div class="programs-grid fade-in">
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Online Executive Courses</h3>
+        <p>Self-paced and live courses covering leadership, strategic finance, M&amp;A advisory, scaling operations, and CEO-level decision making — taught by practitioners with real-world track records.</p>
+        <span class="tag">On-Demand + Live</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Private CEO Community</h3>
+        <p>An exclusive forum where CEOs and business leaders connect, share ideas, and learn from each other's experiences. Quarterly roundtables, deal flow sharing, and peer advisory groups.</p>
+        <span class="tag">Members Only</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>1-on-1 Executive Coaching</h3>
+        <p>Personalized coaching from David Hernandez, CPA — serial entrepreneur, Big Four alumnus, and founder of Brickell CPA. Work through specific challenges with a seasoned advisor by your side.</p>
+        <span class="tag">High-Touch Advisory</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3>The Max Business Library</h3>
+        <p>All 16 books in the <em>Una Vida Max</em> system plus <em>The 5 Lemons</em> M&amp;A field guide, <em>The Wealthiest Man in Miami</em> financial parable, and the complete Max Entrepreneur Series.</p>
+        <span class="tag">16-Book System</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="section-inner">
+    <div class="community-layout">
+      <div class="community-visual fade-in">
+        <div class="comm-card c1">
+          <div class="comm-avatar">
+            <div class="avatar-circle av-red">RV</div>
+            <div><div class="comm-name">Roberto V.</div><div class="comm-role">CEO, Construction Group · Miami</div></div>
+          </div>
+          <div class="comm-text">Max CEO Academy completely transformed how I approach capital allocation and strategic planning. The SBA lending framework alone was worth everything.</div>
+        </div>
+        <div class="comm-card c2">
+          <div class="comm-avatar">
+            <div class="avatar-circle av-navy">AL</div>
+            <div><div class="comm-name">Andrea L.</div><div class="comm-role">Founder, Healthcare Logistics</div></div>
+          </div>
+          <div class="comm-text">The community opened doors I didn't know existed. Real operators sharing real strategies — no theory, only results.</div>
+        </div>
+        <div class="comm-card c3">
+          <div class="comm-avatar">
+            <div class="avatar-circle av-slate">CM</div>
+            <div><div class="comm-name">Carlos M.</div><div class="comm-role">Accredited Investor · Coral Gables</div></div>
+          </div>
+          <div class="comm-text">The coaching sessions with David are unlike anything else in Miami. He sees around corners.</div>
+        </div>
+      </div>
+      <div class="community-content fade-in">
+        <div class="section-label">CEO Community</div>
+        <h2>A Private Network Built for <em>Serious Leaders</em></h2>
+        <div class="red-divider"></div>
+        <p>Max CEO Academy is more than a course platform — it's a curated community of entrepreneurs, accredited investors, and executives who hold each other to an elite standard.</p>
+        <p>Based in Miami's Brickell financial district, our members span construction, real estate, healthcare, and logistics — with collective portfolios exceeding $100M in assets under management.</p>
+        <ul class="feature-list">
+          <li>Quarterly CEO roundtable dinners — Brickell &amp; Coral Gables</li>
+          <li>Deal flow sharing among accredited investor members</li>
+          <li>Peer advisory board matching — meet your strategic equals</li>
+          <li>Direct access to SBA lending, M&amp;A advisory, and tax strategy experts</li>
+          <li>Latin American investor network — Florida to LATAM connections</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Request Membership Info</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="section-inner">
+    <div class="section-label">Member Resources</div>
+    <h2>Tools Built for <em>CEO-Level Decisions</em></h2>
+    <p class="section-lead">Every member receives access to a proprietary toolkit developed from 18+ years advising entrepreneurs in Miami and Latin America.</p>
+    <div class="resources-grid fade-in">
+      <div class="resource-item">
+        <div class="resource-icon">📋</div>
+        <h4>Business Plan Templates</h4>
+        <p>Customizable templates to develop a comprehensive business strategy and present to investors or lenders.</p>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">📊</div>
+        <h4>Financial Planning Tools</h4>
+        <p>Spreadsheets and calculators to manage finances, forecast revenue, track expenses, and model SBA scenarios.</p>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">📣</div>
+        <h4>Marketing &amp; Sales Templates</h4>
+        <p>Social media calendars, sales scripts, email campaigns, and lead-generation frameworks for service businesses.</p>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">🎯</div>
+        <h4>Leadership Assessments</h4>
+        <p>CEO-grade assessments, worksheets, and guides to develop your leadership identity and management systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-layout">
+      <div class="contact-info fade-in">
+        <div class="section-label">Get In Touch</div>
+        <h2>Start Your <em>Leadership Journey</em></h2>
+        <div class="red-divider"></div>
+        <p>Ready to elevate your leadership? Fill out the form and a member of the Max CEO Academy team will reach out within one business day.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <p><strong>Office</strong>150 SE 2nd Ave, Suite 205<br>Miami, FL 33131</p>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.64a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 16z"/></svg></div>
+            <p><strong>Phone</strong>(305) 707-8007</p>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <p><strong>Email</strong>max@maxfinancialteam.com</p>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" name="firstName" placeholder="David" required>
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" name="lastName" placeholder="Hernandez" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@yourcompany.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(305) 000-0000">
+          </div>
+          <div class="form-group">
+            <label for="message">How Can We Help You?</label>
+            <textarea id="message" name="message" placeholder="Tell us about your business and leadership goals…"></textarea>
+          </div>
+          <label class="form-consent">
+            <input type="checkbox" required>
+            I consent to receive SMS notifications and occasional marketing communications from Max CEO Academy. Message &amp; data rates may apply. Reply STOP to unsubscribe.
+          </label>
+          <button type="submit" class="form-submit">Send Message →</button>
+          <div id="form-success" style="display:none; color: var(--red); font-size: 0.9rem; padding: 0.75rem 0;">✓ Thank you! We'll be in touch within one business day.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <div class="nav-logo-icon" style="width:32px;height:32px;font-size:1rem;">M</div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:0.95rem;font-weight:600;color:var(--white);">Max CEO Academy</div>
+        <div style="font-size:0.68rem;color:var(--mid-blue);letter-spacing:0.1em;text-transform:uppercase;">A Max Financial Group Company</div>
+      </div>
+    </div>
+    <div class="footer-copy">© 2025 Brickell CPA, Inc. dba Max Financial. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#pillars">Programs</a>
+      <a href="#community">Community</a>
+      <a href="#contact">Contact</a>
+      <a href="https://maxlentrepreneur.com" target="_blank">Max L'Entrepreneur</a>
+      <a href="https://brickellcpa.com" target="_blank">Brickell CPA</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => { document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60); });
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  function openMobileNav() { document.getElementById('mobile-nav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); }
+  function handleSubmit(e) { e.preventDefault(); document.getElementById('form-success').style.display = 'block'; e.target.reset(); }
+</script>
+</body>
+</html>
